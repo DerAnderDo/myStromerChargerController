@@ -1,0 +1,12 @@
+[Unit]
+Description=MyStrom Ebike Service
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/home/andi/services/myStromer 192.168.178.10
+TimeoutStopSec=infinity
+User=andi
+
+[Install]
+WantedBy=multi-user.target
