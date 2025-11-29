@@ -78,6 +78,11 @@ int main(int argc, char* argv[]) {
                 if (parsed.contains("power") && parsed["power"].is_number_float()) {
                     power = parsed["power"];
                 }
+                else
+                {
+					std::cout << "Power field missing!" << std::endl;
+					continue;
+					}
                 
                 bool relayState = false;
                 if (parsed.contains("relay") && parsed["relay"].is_boolean()) {
@@ -92,9 +97,8 @@ int main(int argc, char* argv[]) {
 
                 // 3. If true, perform secondary action
                 if (power < 120 && relayState == true) {
-                    std::cout << "switching off!" << std::endl;
+                    std::cout << "Power: " << power << "switching off!" << std::endl;
                     std::string result = httpGet(secondaryUrl);
-                    std::cout << "response: " << result << std::endl;
                 }
 
             } catch (std::exception& e) {
